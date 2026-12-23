@@ -525,19 +525,23 @@ fun PillNavScaffold(
             Box(Modifier.fillMaxSize().statusBarsPadding()) {
                 content()
             }
-            if (!leftDockedNav && !hasCustomBackground) {
+            if (!leftDockedNav) {
                 // Progressive opaque scrim under the bottom pill bar so scrolling content fades out cleanly.
-                // In wallpaper mode this white band is skipped so it no longer clashes with the nav bar.
+                // Restored for wallpaper mode as well, with a softer tint so it blends into the photo
+                // instead of forming a hard white band behind the floating pill bar.
+                val surface = MiuixTheme.colorScheme.surface
                 Box(
                     modifier = Modifier
                         .align(Alignment.BottomCenter)
                         .fillMaxWidth()
-                        .height(124.dp)
+                        .height(if (hasCustomBackground) 132.dp else 124.dp)
                         .background(
                             Brush.verticalGradient(
                                 0f to Color.Transparent,
-                                0.52f to MiuixTheme.colorScheme.surface.copy(alpha = 0.62f),
-                                1f to MiuixTheme.colorScheme.surface.copy(alpha = 0.98f),
+                                (if (hasCustomBackground) 0.44f else 0.52f) to surface.copy(
+                                    alpha = if (hasCustomBackground) 0.34f else 0.62f,
+                                ),
+                                1f to surface.copy(alpha = if (hasCustomBackground) 0.88f else 0.98f),
                             ),
                         ),
                 )
